@@ -1,34 +1,29 @@
 class Solution:
     def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
-        A, B = nums1, nums2
+        if len(nums1) > len(nums2):
+            nums1, nums2 = nums2, nums1
 
-        if len(A) > len(B):
-            A, B = B, A
+        m , n = len(nums1), len(nums2)
+        left_max = (m + n +  1) // 2
 
-        total = len(A) + len(B)
-        half = total // 2
+        left , right  = 0 , m
 
-        l, r = 0, len(A)
+        while left <= right:
+            i = (left + right)//2
+            j = left_max - i
 
-        while True:
-            i = (l + r) // 2
-            j = half - i
+            nums1_left_max = float('-inf') if i == 0 else nums1[i - 1]
+            nums1_right_min = float('inf') if i == m else nums1[i]
+            nums2_left_max = float('-inf') if j == 0 else nums2[j-1]
+            nums2_right_min = float('inf') if j == n else nums2[j]
 
-            Aleft = A[i - 1] if i > 0 else float("-inf")
-            Aright = A[i] if i < len(A) else float("inf")
-
-            Bleft = B[j - 1] if j > 0 else float("-inf")
-            Bright = B[j] if j < len(B) else float("inf")
-
-            if Aleft <= Bright and Bleft <= Aright:
-                if total % 2:
-                    return min(Aright, Bright)
-
-                return (
-                    max(Aleft, Bleft) + min(Aright, Bright)
-                ) / 2
-
-            elif Aleft > Bright:
-                r = i - 1
+            if nums1_left_max <= nums2_right_min and  nums1_right_min >= nums2_left_max:
+                if (m + n) % 2 == 1:
+                    return float(max(nums1_left_max , nums2_left_max))
+                return (max(nums1_left_max, nums2_left_max) + min(nums1_right_min, nums2_right_min)) / 2.0
+            elif nums1_left_max > nums2_right_min:
+                right = i  - 1
             else:
-                l = i + 1
+                left = i + 1
+
+        return 0.0
