@@ -6,12 +6,14 @@
 
 class Solution:
     def reorderList(self, head: Optional[ListNode]) -> None:
-        slow , fast = head, head
-        
+        slow = fast = head
+
+        # Find middle
         while fast and fast.next:
             slow = slow.next
             fast = fast.next.next
 
+        # Reverse second half
         prev = None
         curr = slow.next
         slow.next = None
@@ -22,16 +24,16 @@ class Solution:
             prev = curr
             curr = nxt
 
-        first, second = head, prev
+        # Merge two halves
+        first = head
+        second = prev
 
         while second:
-            tmp1 = first.next
-            tmp2 = second.next
+            temp1 = first.next
+            temp2 = second.next
 
             first.next = second
-            second.next = tmp1
+            second.next = temp1
 
-            first = tmp1
-            second = tmp2
-
-            
+            first = temp1
+            second = temp2
