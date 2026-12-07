@@ -6,25 +6,24 @@
 
 class Solution:
     def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
-        curr = head
-        count = 0
-        while curr and count < k:
-            curr = curr.next
-            count += 1
+        dummy = ListNode(0, head)
+        group_prev = dummy
 
-        if count < k:
-            return head
+        while True:
+            kth = group_prev
+            for _ in range(k):
+                kth = kth.next
+                if not kth:
+                    return dummy.next
 
-        # Reverse first k nodes
-        prev = None
-        curr = head
-        for _ in range(k):
-            nxt = curr.next
-            curr.next = prev
-            prev = curr
-            curr = nxt
+            group_next = kth.next
+            prev, curr = group_next, group_prev.next
+            while curr != group_next:
+                nxt = curr.next
+                curr.next = prev
+                prev = curr
+                curr = nxt
 
-        # head is now the last node of reversed group
-        head.next = self.reverseKGroup(curr, k)
-
-        return prev
+            first = group_prev.next
+            group_prev.next = kth
+            group_prev = first
