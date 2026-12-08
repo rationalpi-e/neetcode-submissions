@@ -10,6 +10,5 @@ class Solution:
         if not root:
             return None
 
-        root.right , root.left = self.invertTree(root.left), self.invertTree(root.right)
-
+        root.right, root.left = self.invertTree(root.left), self.invertTree(root.right)
         return root
