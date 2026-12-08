@@ -10,6 +10,7 @@ class Solution:
         if not root:
             return 0
 
-        depth = max(self.maxDepth(root.right), self.maxDepth(root.left)) + 1
+        right = self.maxDepth(root.right)
+        left = self.maxDepth(root.left)
 
-        return depth
+        return  1 + max(right, left)
