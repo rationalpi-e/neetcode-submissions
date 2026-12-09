@@ -7,12 +7,12 @@
 
 class Solution:
     def lowestCommonAncestor(self, root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:
-        current = root
+        cur = root
 
-        while current:
-            if current.val > p.val and current.val > q.val:
-                current = current.left
-            elif current.val < p.val and current.val < q.val:
-                current = current.right
+        while cur:
+            if p.val > cur.val and q.val > cur.val:
+                cur = cur.right
+            elif p.val < cur.val and q.val < cur.val:
+                cur = cur.left
             else:
-                return current
+                return cur
