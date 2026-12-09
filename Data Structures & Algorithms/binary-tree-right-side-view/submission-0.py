@@ -7,24 +7,20 @@
 
 class Solution:
     def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
-        if not root:
-            return []
+        res = []
+        q = collections.deque([root])
 
-        result = []
-        queue = deque([root])
+        while q:
+            rightside = None
 
-        while queue:
-            level_size = len(queue)
+            for i in range(len(q)):
+                node = q.popleft()
+                if node:
+                    rightside = node
+                    q.append(node.left)
+                    q.append(node.right)
 
-            for i in range(level_size):
-                node = queue.popleft()
+            if rightside:
+                res.append(rightside.val)
 
-                if i == level_size - 1:
-                    result.append(node.val)
-
-                if node.left:
-                    queue.append(node.left)
-                if node.right:
-                    queue.append(node.right)
-
-        return result
+        return res
