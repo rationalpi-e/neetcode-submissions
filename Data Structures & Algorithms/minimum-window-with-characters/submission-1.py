@@ -1,37 +1,34 @@
+from collections import Counter
+
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
-        need = {}
+        if not t or len(t) > len(s):
+            return ""
+
+        need = Counter(t)
+        len_need = len(need)
+
         window = {}
+        best_len = float('inf')
+        have = 0
+        best_l = 0
+        l = 0
 
-        for char in  t:
-            need[char] = need.get(char , 0) + 1
-        
-        needed = len(need)
-        formed = 0
-        start = 0
-        left = 0
-        min_len = float('inf')
+        for r, char in enumerate(s):
+            window[char] = 1 + window.get(char, 0)
+            if char in need and window[char] == need[char]:
+                have += 1
 
-        for right in range(len(s)):
-            ch = s[right]
-            window[ch] = window.get(ch , 0) + 1
+            while have == len_need:
+                if (r - l + 1) < best_len:
+                    best_len = r - l + 1
+                    best_l = l
 
-            if ch in need and need[ch] == window[ch]:
-                formed += 1
+                left_char = s[l]
+                window[s[l]] -= 1
 
-            while formed == needed:
-                if right - left + 1 < min_len:
-                    min_len = min(min_len , right - left + 1)
-                    start = left
+                if left_char in need and window[left_char] < need[left_char]:
+                    have -= 1
+                l += 1
 
-                window[s[left]] -= 1
-
-                if s[left] in need and need[s[left]] > window[s[left]]:
-                    formed -= 1
-
-                left += 1
-
-        if min_len == float('inf'):
-            return ''
-
-        return s[start:start + min_len]
+        return "" if best_len == float('inf') else s[best_l:best_l + best_len]
