@@ -6,13 +6,13 @@
 
 class Solution:
     def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        prev = None
         curr = head
+        prev = None
 
-        while curr:
-            next_node = curr.next   # store next node
-            curr.next = prev        # reverse pointer
-            prev = curr             # move prev forward
-            curr = next_node        # move curr forward
+        while curr is not None:
+            nxt = curr.next
+            curr.next = prev
+            prev = curr
+            curr = nxt
 
         return prev
