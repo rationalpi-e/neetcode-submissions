@@ -1,7 +1,7 @@
-class TrieNode():
+class TrieNode:
     def __init__(self):
-        self.dct = {}
-        self.is_end = False
+        self.children = {}
+        self.endofWord = False
 
 class PrefixTree:
 
@@ -9,29 +9,29 @@ class PrefixTree:
         self.root = TrieNode()
 
     def insert(self, word: str) -> None:
-        node = self.root
+        cur = self.root
 
         for char in word:
-            if char not in node.dct:
-                node.dct[char] = TrieNode()
-
-            node = node.dct[char]
-
-        node.is_end = True
+            if  char not  in cur.children:
+                cur.children[char] = TrieNode()
+            cur = cur.children[char]
+        cur.endofWord = True
 
     def search(self, word: str) -> bool:
-        node = self.root
-        for char in word:
-            if char not in node.dct:
-                return False
-            node = node.dct[char]
+        cur = self.root
 
-        return node.is_end
+        for char in word:
+            if  char not in cur.children:
+                return False
+            cur = cur.children[char]
+        return cur.endofWord
 
     def startsWith(self, prefix: str) -> bool:
-        node = self.root
+        cur = self.root
+
         for char in prefix:
-            if char not in node.dct:
-                return False
-            node = node.dct[char]
-        return True
+            if char not  in cur.children:
+                return  False
+            cur = cur.children[char]
+        return  True
+        
