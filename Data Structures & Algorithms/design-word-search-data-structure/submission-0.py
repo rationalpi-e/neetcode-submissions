@@ -1,8 +1,7 @@
-class TrieNode:
+class TrieNode():
     def __init__(self):
         self.children = {}
-        self.is_end = False
-
+        self.word = False
 
 class WordDictionary:
 
@@ -10,35 +9,28 @@ class WordDictionary:
         self.root = TrieNode()
 
     def addWord(self, word: str) -> None:
-        current = self.root
-
+        cur = self.root
         for char in word:
-            if char not in current.children:
-                current.children[char] = TrieNode()
-
-            current = current.children[char]
-
-        current.is_end = True
+            if  char  not in cur.children:
+                cur.children[char] = TrieNode()
+            cur = cur.children[char]
+        cur.word = True
 
     def search(self, word: str) -> bool:
-
-        def dfs(index, node):
-            if index == len(word):
-                return node.is_end
-
-            char = word[index]
-
-            if char != '.':
-                if char not in node.children:
+        def dfs(j , root):
+            cur = root
+            for i in range(j ,len(word)):
+                char = word[i]
+                if  char == '.':
+                    for child in cur.children.values():
+                        if dfs(i+ 1, child):
+                            return True
                     return False
+                else:
+                    if char not in cur.children:
+                        return False
+                    cur = cur.children[char]
+                
+            return cur.word 
 
-                return dfs(index + 1, node.children[char])
-
-            else:
-                for child in node.children.values():
-                    if dfs(index + 1, child):
-                        return True
-
-                return False
-
-        return dfs(0, self.root)
+        return dfs(0 ,  self.root)
