@@ -1,0 +1,14 @@
+class Solution:
+    def lastStoneWeight(self, stones: List[int]) -> int:
+        if not stones:
+            return 0
+
+        heapq.heapify_max(stones)
+
+        while len(stones) > 1:
+            x = -heapq.heappop_max(stones)
+            y = -heapq.heappop_max(stones)
+            if x != y:
+                heapq.heappush_max(stones, abs(x - y))
+
+        return stones[0] if stones else  0
