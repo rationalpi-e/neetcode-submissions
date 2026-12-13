@@ -1,25 +1,14 @@
 class Solution:
     def permute(self, nums: List[int]) -> List[List[int]]:
-        result = []
-        path = []
-        used = [False] * len(nums)
+        if len(nums) == 0:
+            return  [[]]
+        res = []
 
-        def backtrack():
-            if len(path) == len(nums):
-                result.append(path[:])
-                return 
-
-            for i in range(len(nums)):
-                if used[i]:
-                    continue
-
-                path.append(nums[i])
-                used[i] = True
-
-                backtrack()
-
-                path.pop()
-                used[i] = False
-
-        backtrack()
-        return result
+        perms = self.permute(nums[1:])
+        for p in perms:
+            for i in range(len(p) + 1):
+                p_copy = p.copy()
+                p_copy.insert(i, nums[0])
+                res.append(p_copy)
+        
+        return res  
