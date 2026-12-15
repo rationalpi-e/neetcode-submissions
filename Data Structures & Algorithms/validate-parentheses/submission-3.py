@@ -1,18 +1,16 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        match = {
-            '[':']',
-            '(':')',
-            '{':'}'
-        }
+        mapping  ={'[':']', '(':')', '{':'}'}
         stack = []
+        left , right = 0,0
 
-        for _ in s:
-            if _ in match:
-                stack.append(_)
+        for i in range(len(s)):
+            if s[i] in mapping:
+                stack.append(s[i])
             else:
-                if not stack or  _ != match[stack[-1]]:
+                if mapping[stack[-1]] != s[i]:
                     return False
-                stack.pop()
+                else:
+                    stack.pop()
 
-        return  len(stack) == 0
+        return True

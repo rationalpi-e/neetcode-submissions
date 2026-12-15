@@ -7,21 +7,17 @@
 
 class Solution:
     def maxPathSum(self, root: Optional[TreeNode]) -> int:
-        max_sum = float('-inf')
-        
-        def gain_from_subtree(node):
-            nonlocal max_sum
+        res = [root.val]
+
+        def dfs(node):
             if not node:
                 return 0
-            
-            left_gain = max(gain_from_subtree(node.left), 0)
-            right_gain = max(gain_from_subtree(node.right), 0)
-            
-            current_path_sum = node.val + left_gain + right_gain
-            
-            max_sum = max(max_sum, current_path_sum)
-            
-            return node.val + max(left_gain, right_gain)
-            
-        gain_from_subtree(root)
-        return max_sum
+
+            leftmax = max(dfs(node.left), 0)
+            rightmax = max(dfs(node.right), 0)
+
+            res[0] = max(res[0], leftmax + rightmax + node.val)
+            return node.val + leftmax + rightmax
+
+        dfs(root)
+        return res[0]

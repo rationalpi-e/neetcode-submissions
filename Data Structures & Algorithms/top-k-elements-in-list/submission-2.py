@@ -1,7 +1,8 @@
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        counts =  Counter(nums)
+        mydict = defaultdict(int)
 
-        top_keys = [item[0] for item in counts.most_common(k)]
+        for num in nums:
+            mydict[num] += 1
 
-        return top_keys
+        return sorted(mydict, key = lambda x : mydict[x], reversed = True)[:k]

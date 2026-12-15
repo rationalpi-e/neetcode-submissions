@@ -6,23 +6,26 @@
 
 class Solution:    
     def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
-        heap = []
+            dummy = ListNode(0)
+            tail = dummy
 
-        # Put first node of each list into heap
-        for i, node in enumerate(lists):
-            if node:
-                heapq.heappush(heap, (node.val, i, node))
+            while True:
+                min_index = -1
 
-        dummy = ListNode(0)
-        tail = dummy
+                # Find the minimum current node
+                for i in range(len(lists)):
+                    if lists[i] is not None and (
+                        min_index == -1 or
+                        lists[i].val < lists[min_index].val
+                    ):
+                        min_index = i
 
-        while heap:
-            val, i, node = heapq.heappop(heap)
+                if min_index == -1:
+                    break
 
-            tail.next = node
-            tail = tail.next
+                tail.next = lists[min_index]
+                tail = tail.next
 
-            if node.next:
-                heapq.heappush(heap, (node.next.val, i, node.next))
+                lists[min_index] = lists[min_index].next
 
-        return dummy.next
+            return dummy.next
