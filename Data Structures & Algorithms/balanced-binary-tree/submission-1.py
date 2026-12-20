@@ -5,27 +5,21 @@
 #         self.left = left
 #         self.right = right
 
-
 class Solution:
     def isBalanced(self, root: Optional[TreeNode]) -> bool:
-        length = 0
-
-        def diem(node):
-            nonlocal length
-
+        def dfs(node):
             if not node:
                 return 0
 
-            left = diem(node.left)
-            right = diem(node.right)
+            right = dfs(node.right)
+            left = dfs(node.left)
 
-            if left == -1:
-                return -1
-            if right == -1:
+            if right == -1 or left == -1:
                 return -1
 
-            if abs(left - right) <= 1:
-                return 1 + max(left, right)
-            return -1
+            if abs(left - right) > 1:
+                return -1
 
-        return diem(root) != -1
+            return  1 + max(left,right)
+
+        return dfs(root) != -1
