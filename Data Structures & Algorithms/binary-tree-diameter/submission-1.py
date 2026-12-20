@@ -7,19 +7,18 @@
 
 class Solution:
     def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
-        diameter = 0
+        diam = 0
 
-        def Diem(node):
-            nonlocal diameter
-
+        def dfs(node):
+            nonlocal diam
             if not node:
                 return 0
 
-            left = Diem(node.left)
-            right = Diem(node.right)
+            left = dfs(node.left)
+            right = dfs(node.right)
 
-            diameter = max(diameter , left+ right)
+            diam = max(diam, left + right)
             return 1 + max(left, right)
 
-        Diem(root)
-        return diameter
+        dfs(root)
+        return diam
