@@ -7,19 +7,13 @@
 
 class Solution:
     def goodNodes(self, root: TreeNode) -> int:
-        goodnode = 0
-
-        def compare(node,max_val = float('-inf')):
-            nonlocal goodnode
-            if not node:
+        def dfs(root, maxVal):
+            if not root:
                 return 0
+            goodNode = 1 if root.val >= maxVal else 0
+            maxVal = max(maxVal, root.val)
+            goodNode += dfs(root.right, maxVal)
+            goodNode += dfs(root.left, maxVal)
+            return goodNode
 
-            if node.val >= max_val:
-                goodnode += 1
-                max_val = node.val
-
-            compare(node.left, max_val)
-            compare(node.right,max_val)
-
-        compare(root, max_val=float('-inf'))
-        return goodnode
+        return dfs(root,root.val)
