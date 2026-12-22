@@ -7,18 +7,18 @@
 
 class Solution:
     def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:
-        self.max_dia = 0
+        diameter = 0
 
-        def maxDepth(root):
-            if not root:
+        def dfs(node):
+            nonlocal diameter
+            if not node:
                 return 0
 
-            left_depth = maxDepth(root.left)
-            right_depth = maxDepth(root.right)
+            left = dfs(node.left)
+            right = dfs(node.right)
 
-            self.max_dia = max(self.max_dia , left_depth + right_depth)
+            diameter = max(diameter, left + right)
+            return 1 + max(left, right)
 
-            return 1 + max(left_depth , right_depth)
-
-        maxDepth(root)
-        return self.max_dia
+        dfs(root)
+        return diameter
