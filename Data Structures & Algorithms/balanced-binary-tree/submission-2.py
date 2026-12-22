@@ -7,21 +7,19 @@
 
 class Solution:
     def isBalanced(self, root: Optional[TreeNode]) -> bool:
-        def is_balanced(root):
-            if not root:
+        def balance(node):
+            if not node:
                 return 0
-            
-            left_height = is_balanced(root.left)
-            if left_height == -1:
+
+            left = balance(node.left)
+            right  = balance(node.right)
+
+            if left  == -1 or right == -1:
                 return -1
 
-            right_height = is_balanced(root.right)
-            if right_height == -1:
+            if  abs(left - right) > 1:
                 return -1
 
-            if abs(left_height - right_height) > 1:
-                return -1
-            
-            return 1 + max(left_height , right_height)
+            return  1 + max(left , right)
 
-        return is_balanced(root) != -1
+        return balance(root) != -1
