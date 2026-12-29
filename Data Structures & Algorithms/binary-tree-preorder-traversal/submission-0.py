@@ -5,15 +5,15 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def preorderTraversal(self, root: Optional[TreeNode]) -> List[int]:
-        nums = []
+    def preorderTraversal(self, root: TreeNode | None) -> list[int]:
+        res: list[int] = []
 
-        def move(node):
+        def dfs(node: TreeNode | None) -> None:
             if not node:
                 return
-            nums.append(node.val)
-            move(node.left)
-            move(node.right)
+            res.append(node.val)  # Root
+            dfs(node.left)        # Left
+            dfs(node.right)       # Right
 
-        move(root)
-        return nums
+        dfs(root)
+        return res
