@@ -6,14 +6,14 @@
 #         self.right = right
 class Solution:
     def postorderTraversal(self, root: Optional[TreeNode]) -> List[int]:
-        nums = []
+        res: list[int] = []
 
-        def move(node):
+        def dfs(node: TreeNode | None) -> None:
             if not node:
-                return 
-            move(node.left)
-            move(node.right)
-            nums.append(node.val)
+                return
+            dfs(node.left)        # Left
+            dfs(node.right)       # Right
+            res.append(node.val)  # Root
 
-        move(root)
-        return nums
+        dfs(root)
+        return res
